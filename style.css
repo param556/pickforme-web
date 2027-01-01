@@ -1,0 +1,24 @@
+:root{--main:#e50914}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#111;color:#fff;padding:16px}
+body.light{background:#f4f4f4;color:#111}
+body.light .card{background:#fff}
+body.light .item{background:#eee}
+body.light .tabs button{background:#ddd;color:#111}
+h1{text-align:center;margin:8px 0}
+.sub{text-align:center;opacity:.75;margin-bottom:14px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.tabs button{flex:1;min-width:70px;padding:11px 4px;border:0;border-radius:12px;background:#262626;color:#fff;font-weight:bold}
+.tabs button.active{background:var(--main)}
+.card{background:#1d1d1d;border-radius:16px;padding:16px;margin-top:14px}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #444;margin:6px 0 12px;font-size:16px}
+.big{width:100%;padding:14px;border:0;border-radius:12px;background:var(--main);color:#fff;font-size:17px;font-weight:bold;margin:4px 0}
+.ghost{background:#333}
+.surprise{background:linear-gradient(90deg,#ff8a00,var(--main),#8e2de2)}
+.poster{height:190px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:26px;font-weight:bold;padding:16px;background:linear-gradient(135deg,var(--main),#8e2de2);color:#fff;margin-bottom:12px}
+.item{background:#262626;border-radius:12px;padding:12px;margin:10px 0}
+.small{opacity:.7;font-size:14px}
+.hide{display:none}
+a{color:#4fc3f7}
+button.mini{padding:8px 12px;border:0;border-radius:9px;background:var(--main);color:#fff;margin-top:8px}
