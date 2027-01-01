@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PickForMe 🎯</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e50914">
+<link rel="icon" href="icon.svg">
+</head>
+<body>
+<h1>🎯 PickForMe</h1>
+<div class="sub">Namaste <b id="nameShow">Dost</b>! ⭐ <b id="points">0</b> points | Level <b id="level">1</b> | 🔥 Streak <b id="streak">1</b> din</div>
+<input id="name" placeholder="Tumhara naam" oninput="saveName()">
+<div class="row">
+<select id="theme" onchange="setTheme()"><option value="#e50914">Laal theme</option><option value="#1f77b4">Neela theme</option><option value="#2ca02c">Hara theme</option><option value="#8e2de2">Baingani theme</option><option value="#ff8a00">Narangi theme</option></select>
+<button class="big" onclick="toggleMode()">🌙/☀️ Mode</button>
+</div>
+<button class="big surprise" onclick="surprise()">🎁 SURPRISE ME! Teeno pick kar</button>
+<div id="surpriseBox"></div>
+
+<div class="tabs">
+<button class="active" onclick="showTab(0,this)">🎬 Movie</button>
+<button onclick="showTab(1,this)">🌸 Perfume</button>
+<button onclick="showTab(2,this)">⌚ Watch</button>
+<button onclick="showTab(3,this)">💬 Dost</button>
+<button onclick="showTab(4,this)">📋 List</button>
+</div>
+
+<div class="card tab">
+<h3>🎬 Aaj kya dekhe?</h3>
+<input id="search" placeholder="🔍 Movie search karo..." oninput="searchMovie()">
+<div id="searchBox"></div>
+<select id="pickMode" onchange="modeChange()">
+<option value="mood">Mood se pick karo</option>
+<option value="quiz">Quiz se pick karo</option>
+<option value="dost">Dost ke saath pick karo</option>
+</select>
+<div id="moodBox">
+<label>Tumhara mood</label>
+<select id="mood"><option>Hasna hai</option><option>Action chahiye</option><option>Dimag ghumana hai</option><option>Rona hai</option><option>Chill karna hai</option></select>
+</div>
+<div id="dostBox" class="hide">
+<label>Dost ka mood</label>
+<select id="dostMood"><option>Hasna hai</option><option>Action chahiye</option><option>Dimag ghumana hai</option><option>Rona hai</option><option>Chill karna hai</option></select>
+</div>
+<div id="quizBox" class="hide">
+<label>Ladai pasand hai ya hasi?</label>
+<select id="q1"><option>Ladai</option><option>Hasi</option></select>
+<label>Lambi series ya ek movie?</label>
+<select id="q2"><option>Series</option><option>Movie</option></select>
+</div>
+<select id="type"><option>Movie</option><option>Anime</option></select>
+<label>Time kitna hai? <b id="timeVal">180</b> minute</label>
+<input type="range" id="time" min="20" max="200" value="180" oninput="document.getElementById('timeVal').innerText=this.value">
+<button class="big" onclick="pickMovie()">Mere liye pick kar 🎲</button>
+<button class="big ghost" onclick="trending()">🔥 Aaj ka Trending</button>
+<div id="movieBox"></div>
+</div>
+
+<div class="card tab hide">
+<h3>🌸 Perfume pick karu?</h3>
+<select id="pBudget"><option>300</option><option>500</option><option selected>1000</option><option>2000</option></select>
+<select id="smell"><option>Fresh</option><option>Meethi</option><option>Strong</option></select>
+<select id="season"><option>Garmi</option><option>Sardi</option></select>
+<select id="occasion"><option>School</option><option>Party</option><option>Roz</option></select>
+<button class="big" onclick="pickPerfume()">Perfume bata 🌸</button>
+<div id="perfumeBox"></div>
+<h3>⚖️ 2 Perfume Compare</h3>
+<select id="pc1"></select><select id="pc2"></select>
+<button class="big ghost" onclick="comparePerfume()">Compare karo</button>
+<div id="pcBox"></div>
+</div>
+
+<div class="card tab hide">
+<h3>⌚ Watch pick karu?</h3>
+<select id="wBudget"><option>500</option><option>1000</option><option selected>2000</option><option>5000</option></select>
+<select id="wStyle"><option>Sporty</option><option>Classy</option><option>Digital</option></select>
+<select id="hand"><option>Patla</option><option>Bada</option></select>
+<select id="wKind"><option>Normal</option><option>Smartwatch</option></select>
+<button class="big" onclick="pickWatch()">Watch bata ⌚</button>
+<div id="watchBox"></div>
+<h3>⚖️ 2 Watch Compare</h3>
+<select id="wc1"></select><select id="wc2"></select>
+<button class="big ghost" onclick="compareWatch()">Compare karo</button>
+<div id="wcBox"></div>
+</div>
+
+<div class="card tab hide">
+<h3>😊 Aaj ka mood</h3>
+<select id="todayMood"><option>😢 Bura</option><option>😐 Theek</option><option selected>😊 Achha</option><option>🔥 Best</option></select>
+<button class="big ghost" onclick="saveMood()">Mood save karo</button>
+<h3>💬 Dost se baat karo</h3>
+<div id="chatBox"></div>
+<input id="chat" placeholder="Kuch likho... bore, gift, exam, movie">
+<button class="big" onclick="talk()">Bhejo</button>
+<h3>📔 Aaj ka din kaisa gaya?</h3>
+<input id="diary" placeholder="Ek line me likho">
+<button class="big ghost" onclick="saveDiary()">Diary save karo</button>
+</div>
+
+<div class="card tab hide">
+<h3>📋 Meri List</h3>
+<div id="listBox"></div>
+<button class="big ghost" onclick="shareApp()">📲 App dost ko bhejo</button><br><br>
+<button class="big" onclick="clearAll()">Sab saaf karo</button>
+</div>
+
+<script src="script.js"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script>
+</body>
+</html>
